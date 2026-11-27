@@ -124,6 +124,9 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 120px}
 .qstats{margin:0;padding:0 0 0 22px;display:grid;gap:10px}.qstats li{display:grid;grid-template-columns:1fr 160px 90px;gap:14px;align-items:center;font-size:14.5px}
 .bar{height:8px;border-radius:99px;background:var(--line2);overflow:hidden}.bar i{display:block;height:100%;background:var(--muted)}.bar i.hi{background:var(--ok)}.bar i.mid{background:var(--amber)}.bar i.lo{background:var(--bad)}
 .qs-n{font-size:13px;color:var(--muted);text-align:right}
+.tbl td.actc{font-size:13.5px;min-width:170px}
+.actsum{background:var(--line2);border-radius:12px;padding:10px 14px;margin:12px 0 4px;font-size:14px}.actsum p{margin:2px 0}.actsum .lbl{margin-top:0}
+.actl{font-size:13px;color:var(--muted);margin:-4px 0 8px;line-height:1.6}.actl b{color:var(--ink);font-weight:600}.actl .tag{font-size:12px}
 .addp details{margin-top:4px}.addp summary{cursor:pointer;color:var(--navy);font-size:14px}.addp details textarea{margin:10px 0}
 .addp>button{align-self:end}
 .who fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}.who legend{font-size:13.5px;color:var(--muted);font-weight:500;margin-bottom:8px;padding:0}
@@ -209,6 +212,11 @@ en: {
   hasSubs: '{n} people already submitted. Changing options or answers changes their scores.', previewNote: 'Preview – answers are not saved.',
   // results
   people: 'People', thPerson: 'Person', thState: 'State', thScore: 'Score', thTime: 'Time', dueLbl: 'Submit by (optional)', dueOn: 'Due {d}', duePassed: 'The deadline for this test has passed.', dueNote: 'Deadline: {d}. Tests not submitted by then count as missed, and tests in progress are submitted automatically.', timeOf: 'of {n} min', ranOut: 'Time ran out', warnH: '{n} minutes left', warnP: 'You have {n} minutes left. Review your answers and submit them. When the time runs out, they are submitted automatically.', warnKeep: 'Keep working', warnSubmit: 'Submit now', timeUpPrev: 'Time is up (preview, nothing is submitted).', notStarted: 'Not started', toGrade: '{n} to grade', graded: 'Graded',
+  thAct: 'Activity', fTyped: 'Written', fMixed: 'Partly pasted', fPasted: 'Pasted', fUnknown: 'Source unclear', actNone: 'No activity data',
+  actPastedQ: 'Pasted: {n} of {m}', actMixedQ: 'Partly pasted: {n} of {m}', actPasted: '{n}% pasted', actAway: 'left the page {n}× ({t})', actIdle: 'idle {t} before submitting',
+  actH: 'Activity (admins only)', actTotal: 'Active {a}', actLast: 'last change at {t}', actSub: 'submitted at {t}', actLoads: 'opened the exam {n}×',
+  actNote: 'Times are counted from the start of the exam. “Pasted” = text inserted by paste or drag-and-drop; “left the page” = switched to another tab or window.',
+  actUntouched: 'Not touched', actQ: 'active {a}, worked on it between {f} and {l}', actChars: 'typed {ty} · pasted {pa} characters ({n}×)', actOther: '{n} characters from an unknown source', actPasteAt: 'pastes at {l}', actCh: 'changed the answer {n}×',
   relPend: '{n} people still have text answers to grade. Release the results anyway?', releaseOn: 'Release results', releaseOff: 'Hide results', releasedNote: 'Agents can see their results and the correct answers.', hiddenNote: 'Results are hidden from agents.',
   openExam: 'Open exam', closeExam: 'Close exam', reopen: 'Reopen', avg: 'Average', subCount: 'Submitted', pendingCount: 'Waiting to be graded', perQ: 'Questions', qCorrect: '{n}% correct',
   review: 'Review', saveGrade: 'Save grade', gradeSaved: 'Grade saved.', comment: 'Note for the agent (optional)', overall: 'Overall note (optional)', reset: 'Allow retake', resetQ: 'Delete {name}’s answers so they can take the exam again?', resetDone: 'They can take it again.',
@@ -250,6 +258,11 @@ bg: {
   errNoQ: 'Добави поне един въпрос.', errPrompt: 'Въпрос {n} няма текст.', errOpts: 'Въпрос {n} трябва да има поне 2 отговора.', errCorrect: 'Въпрос {n} няма маркиран верен отговор.', errSingle: 'Въпрос {n} е с един отговор, но има няколко маркирани като верни.',
   hasSubs: '{n} души вече са предали. Промяна на отговорите или верните отговори променя техните точки.', previewNote: 'Преглед – отговорите не се записват.',
   people: 'Хора', thPerson: 'Човек', thState: 'Състояние', thScore: 'Резултат', thTime: 'Време', dueLbl: 'Краен срок (по избор)', dueOn: 'Срок: {d}', duePassed: 'Крайният срок за този тест изтече.', dueNote: 'Краен срок: {d}. Непредадените дотогава тестове се водят пропуснати, а започнатите се предават автоматично.', timeOf: 'от {n} мин', ranOut: 'Изтекло време', warnH: 'Остават {n} минути', warnP: 'Остават ти {n} минути. Прегледай отговорите си и ги предай. Когато времето изтече, те се предават автоматично.', warnKeep: 'Продължи', warnSubmit: 'Предай сега', timeUpPrev: 'Времето изтече (преглед, нищо не се предава).', notStarted: 'Не е започнал', toGrade: '{n} за оценяване', graded: 'Оценен',
+  thAct: 'Активност', fTyped: 'Писан', fMixed: 'Частично поставен', fPasted: 'Копиран', fUnknown: 'Неясен източник', actNone: 'Няма данни за активност',
+  actPastedQ: 'Копирани: {n} от {m}', actMixedQ: 'Частично поставени: {n} от {m}', actPasted: '{n}% поставено', actAway: 'излизал от страницата {n}× ({t})', actIdle: 'чакал {t} преди предаване',
+  actH: 'Активност (вижда се само от админи)', actTotal: 'Активно {a}', actLast: 'последна промяна в {t}', actSub: 'предаден в {t}', actLoads: 'отварял изпита {n}×',
+  actNote: 'Времената са от началото на изпита. „Поставено“ = текст, вмъкнат с paste или влачене; „излизал“ = превключил е към друг таб или прозорец.',
+  actUntouched: 'Не е пипан', actQ: 'активно {a}, работил по него между {f} и {l}', actChars: 'написани {ty} · поставени {pa} знака ({n}×)', actOther: '{n} знака от неясен източник', actPasteAt: 'поставяния в {l}', actCh: 'сменял отговора {n}×',
   relPend: '{n} души още имат неоценени текстови отговори. Да публикувам ли резултатите все пак?', releaseOn: 'Публикувай резултатите', releaseOff: 'Скрий резултатите', releasedNote: 'Агентите виждат резултатите си и верните отговори.', hiddenNote: 'Резултатите са скрити от агентите.',
   openExam: 'Отвори изпита', closeExam: 'Затвори изпита', reopen: 'Отвори отново', avg: 'Среден резултат', subCount: 'Предали', pendingCount: 'Чакат оценяване', perQ: 'Въпроси', qCorrect: '{n}% верни',
   review: 'Прегледай', saveGrade: 'Запази оценката', gradeSaved: 'Оценката е запазена.', comment: 'Бележка за агента (по желание)', overall: 'Обща бележка (по желание)', reset: 'Позволи повторно', resetQ: 'Да изтрия ли отговорите на {name}, за да реши изпита отново?', resetDone: 'Може да го реши отново.',
@@ -290,6 +303,11 @@ el: {
   errNoQ: 'Προσθέστε τουλάχιστον μία ερώτηση.', errPrompt: 'Η ερώτηση {n} δεν έχει κείμενο.', errOpts: 'Η ερώτηση {n} χρειάζεται τουλάχιστον 2 επιλογές.', errCorrect: 'Η ερώτηση {n} δεν έχει σωστή απάντηση.', errSingle: 'Η ερώτηση {n} δέχεται μία απάντηση αλλά έχει πολλές σωστές.',
   hasSubs: '{n} άτομα έχουν ήδη υποβάλει. Αλλαγές στις επιλογές ή στις σωστές απαντήσεις αλλάζουν τη βαθμολογία τους.', previewNote: 'Προεπισκόπηση – οι απαντήσεις δεν αποθηκεύονται.',
   people: 'Άτομα', thPerson: 'Άτομο', thState: 'Κατάσταση', thScore: 'Βαθμολογία', thTime: 'Χρόνος', dueLbl: 'Προθεσμία υποβολής (προαιρετικά)', dueOn: 'Προθεσμία: {d}', duePassed: 'Η προθεσμία για αυτό το τεστ έχει λήξει.', dueNote: 'Προθεσμία: {d}. Όσα τεστ δεν έχουν υποβληθεί έως τότε μετρούν ως χαμένα, και όσα είναι σε εξέλιξη υποβάλλονται αυτόματα.', timeOf: 'από {n} λεπτά', ranOut: 'Έληξε ο χρόνος', warnH: 'Απομένουν {n} λεπτά', warnP: 'Σας απομένουν {n} λεπτά. Ελέγξτε τις απαντήσεις σας και υποβάλετέ τες. Όταν λήξει ο χρόνος, υποβάλλονται αυτόματα.', warnKeep: 'Συνέχεια', warnSubmit: 'Υποβολή τώρα', timeUpPrev: 'Ο χρόνος τελείωσε (προεπισκόπηση, δεν υποβάλλεται τίποτα).', notStarted: 'Δεν ξεκίνησε', toGrade: '{n} για βαθμολόγηση', graded: 'Βαθμολογήθηκε',
+  thAct: 'Δραστηριότητα', fTyped: 'Γραμμένο', fMixed: 'Εν μέρει επικόλληση', fPasted: 'Επικόλληση', fUnknown: 'Άγνωστη πηγή', actNone: 'Δεν υπάρχουν δεδομένα δραστηριότητας',
+  actPastedQ: 'Επικόλληση: {n} από {m}', actMixedQ: 'Εν μέρει επικόλληση: {n} από {m}', actPasted: '{n}% επικόλληση', actAway: 'έφυγε από τη σελίδα {n}× ({t})', actIdle: 'αδράνεια {t} πριν την υποβολή',
+  actH: 'Δραστηριότητα (μόνο για διαχειριστές)', actTotal: 'Ενεργός χρόνος {a}', actLast: 'τελευταία αλλαγή στο {t}', actSub: 'υποβλήθηκε στο {t}', actLoads: 'άνοιξε την εξέταση {n}×',
+  actNote: 'Οι χρόνοι μετρούν από την έναρξη. «Επικόλληση» = κείμενο με επικόλληση ή μεταφορά· «έφυγε» = άλλαξε καρτέλα ή παράθυρο.',
+  actUntouched: 'Δεν το άγγιξε', actQ: 'ενεργός {a}, μεταξύ {f} και {l}', actChars: 'πληκτρολόγησε {ty} · επικόλλησε {pa} χαρακτήρες ({n}×)', actOther: '{n} χαρακτήρες από άγνωστη πηγή', actPasteAt: 'επικολλήσεις στο {l}', actCh: 'άλλαξε την απάντηση {n}×',
   relPend: '{n} άτομα έχουν ακόμα αβαθμολόγητες απαντήσεις κειμένου. Δημοσίευση αποτελεσμάτων παρ’ όλα αυτά;', releaseOn: 'Δημοσίευση αποτελεσμάτων', releaseOff: 'Απόκρυψη αποτελεσμάτων', releasedNote: 'Οι υπάλληλοι βλέπουν τα αποτελέσματά τους και τις σωστές απαντήσεις.', hiddenNote: 'Τα αποτελέσματα είναι κρυφά για τους υπαλλήλους.',
   openExam: 'Άνοιγμα εξέτασης', closeExam: 'Κλείσιμο εξέτασης', reopen: 'Επανάνοιγμα', avg: 'Μέσος όρος', subCount: 'Υποβολές', pendingCount: 'Αναμένουν βαθμολόγηση', perQ: 'Ερωτήσεις', qCorrect: '{n}% σωστές',
   review: 'Έλεγχος', saveGrade: 'Αποθήκευση βαθμού', gradeSaved: 'Ο βαθμός αποθηκεύτηκε.', comment: 'Σημείωση για τον υπάλληλο (προαιρετικά)', overall: 'Γενική σημείωση (προαιρετικά)', reset: 'Επανάληψη', resetQ: 'Διαγραφή των απαντήσεων του/της {name} ώστε να ξαναδώσει την εξέταση;', resetDone: 'Μπορεί να την ξαναδώσει.',
@@ -438,7 +456,88 @@ async function viewHome() {
 
 // ---------- agent: take exam ----------
 let timer = null;
-function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } if (curTrk) { curTrk.stop(); curTrk = null; } }
+
+// ---------- attempt activity ----------
+// Records, per question, how long the agent actively worked on it, how many characters were typed vs pasted,
+// and when they left the page. Saved to the `activity` collection; only admins can read it. Nothing is shown to the agent.
+let curTrk = null;
+const IDLE_MS = 90000; // no mouse/keyboard/scroll for this long = not counted as active
+function makeTracker(examId, startMs) {
+  const key = 'exam:meta:' + me.email + ':' + examId + ':' + startMs; // a retake gets a new start time, so a fresh record
+  const blank = () => ({ v: 1, q: {}, away: 0, awayMs: 0, read: 0, loads: 0, lastAct: 0 });
+  let D; try { D = JSON.parse(localStorage.getItem(key)); } catch (e) { D = null; }
+  const fresh = !D || D.v !== 1; if (fresh) D = blank();
+  D.loads++;
+  const Q = id => D.q[id] || (D.q[id] = { act: 0, first: 0, last: 0, typed: 0, pasted: 0, pastes: 0, del: 0, other: 0, away: 0, awayMs: 0, ch: 0, log: [] });
+  const ref = col('activity').doc(sid(examId, me.email));
+  const rel = () => Math.max(1, Date.now() - startMs);
+  let cur = null, lastAct = Date.now(), lastTick = Date.now(), awayAt = 0, paused = false, dirtyL = true, dirtyR = true, stopped = false, n = 0;
+  const lens = {};
+  document.querySelectorAll('#app textarea[data-text]').forEach(x => { lens[x.dataset.text] = x.value.length; });
+  const mark = () => { dirtyL = dirtyR = true; };
+  const persist = () => { try { localStorage.setItem(key, JSON.stringify(D)); } catch (e) {} dirtyL = false; };
+  const push = final => { dirtyR = false; return ref.set({ examId, email: me.email, name: me.name, startMs, q: D.q, away: D.away, awayMs: D.awayMs, read: D.read, loads: D.loads, lastAct: D.lastAct, final: !!final, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => { dirtyR = true; }); };
+  const qOf = el => { const li = el && el.closest && el.closest('#app .q[data-q]'); return li ? li.dataset.q : null; };
+  const touch = qid => { lastAct = Date.now(); if (!qid) return; cur = qid; const s = Q(qid); if (!s.first) s.first = rel(); s.last = rel(); D.lastAct = s.last; mark(); };
+  const addPaste = (qid, len) => { const s = Q(qid); s.pasted += len; s.pastes++; if (s.log.length < 30) s.log.push([Math.round(rel() / 1000), len]); touch(qid); persist(); };
+  const goAway = () => { if (!paused && !awayAt) awayAt = Date.now(); };
+  const comeBack = () => {
+    if (!awayAt) return; const ms = Date.now() - awayAt; awayAt = 0; lastAct = Date.now();
+    if (paused || ms < 1500) return; // ignore flickers (alt-tab and straight back, system pop-ups)
+    D.away++; D.awayMs += ms; if (cur) { const s = Q(cur); s.away++; s.awayMs += ms; } mark(); persist();
+  };
+  const H = {
+    focusin: e => touch(qOf(e.target)),
+    mousedown: e => touch(qOf(e.target)),
+    keydown: e => touch(qOf(e.target)),
+    mousemove: () => { lastAct = Date.now(); },
+    scroll: () => { lastAct = Date.now(); },
+    paste: e => { const qid = qOf(e.target); if (!qid || e.target.tagName !== 'TEXTAREA') return; addPaste(qid, ((e.clipboardData && e.clipboardData.getData('text')) || '').length); },
+    drop: e => { const qid = qOf(e.target); if (!qid || e.target.tagName !== 'TEXTAREA') return; addPaste(qid, ((e.dataTransfer && e.dataTransfer.getData('text')) || '').length); },
+    input: e => {
+      const qid = qOf(e.target); if (!qid) return; const s = Q(qid);
+      if (e.target.tagName !== 'TEXTAREA') { s.ch++; touch(qid); return; }
+      const len = e.target.value.length, d = len - (lens[qid] || 0), ty = e.inputType || ''; lens[qid] = len;
+      if (ty === 'insertFromPaste' || ty === 'insertFromDrop' || ty === 'insertFromPasteAsQuotation') {} // counted in paste/drop
+      else if (ty === 'insertText') s.typed += (e.data || '').length || Math.max(d, 0);
+      else if (ty === 'insertLineBreak' || ty === 'insertParagraph') s.typed += 1;
+      else if (ty.startsWith('insertComposition')) s.typed += Math.max(d, 0);
+      else if (ty.startsWith('delete')) s.del += Math.max(-d, 0);
+      else if (!ty) s.other += Math.max(d, 0); // text that arrived without typing or pasting (autofill, extensions)
+      touch(qid);
+    },
+    blur: goAway, focus: comeBack,
+    vis: () => { if (document.visibilityState === 'hidden') { goAway(); persist(); push(false); } else comeBack(); },
+    hide: () => { persist(); push(false); }
+  };
+  const A = document.getElementById('app');
+  for (const ev of ['focusin', 'mousedown', 'keydown', 'paste', 'drop', 'input']) A.addEventListener(ev, H[ev], true);
+  document.addEventListener('mousemove', H.mousemove, { passive: true }); window.addEventListener('scroll', H.scroll, { passive: true });
+  window.addEventListener('blur', H.blur); window.addEventListener('focus', H.focus);
+  document.addEventListener('visibilitychange', H.vis); window.addEventListener('pagehide', H.hide);
+  if (document.visibilityState === 'hidden' || !document.hasFocus()) goAway();
+  const iv = setInterval(() => {
+    const now = Date.now(), dt = Math.min(now - lastTick, 2000); lastTick = now;
+    if (!awayAt && !paused && document.visibilityState === 'visible' && now - lastAct < IDLE_MS) { if (cur) Q(cur).act += dt; else D.read += dt; dirtyL = dirtyR = true; }
+    n++; if (dirtyL && n % 10 === 0) persist(); if (dirtyR && n % 30 === 0) push(false);
+  }, 1000);
+  // a new browser/device: continue from what was saved online, so earlier work isn't lost
+  if (fresh) ref.get().then(d => { if (!d.exists || stopped) return; const r = d.data(); if (!r.q) return; for (const k in r.q) if (!D.q[k]) D.q[k] = r.q[k]; for (const f of ['away', 'awayMs', 'read', 'loads', 'lastAct']) D[f] = Math.max(D[f] || 0, +r[f] || 0) + (f === 'loads' ? 1 : 0); persist(); }).catch(() => {});
+  return {
+    pause(on) { paused = on; if (on) awayAt = 0; else { lastAct = lastTick = Date.now(); } },
+    stop() {
+      if (stopped) return; stopped = true; clearInterval(iv); if (awayAt) comeBack();
+      for (const ev of ['focusin', 'mousedown', 'keydown', 'paste', 'drop', 'input']) A.removeEventListener(ev, H[ev], true);
+      document.removeEventListener('mousemove', H.mousemove); window.removeEventListener('scroll', H.scroll);
+      window.removeEventListener('blur', H.blur); window.removeEventListener('focus', H.focus);
+      document.removeEventListener('visibilitychange', H.vis); window.removeEventListener('pagehide', H.hide);
+      persist(); if (dirtyR) push(false);
+    },
+    flush() { if (awayAt) comeBack(); persist(); return Promise.race([push(true), new Promise(r => setTimeout(r, 4000))]); },
+    forget() { try { localStorage.removeItem(key); } catch (e) {} }
+  };
+}
 const draftKey = id => 'exam:draft:' + me.email + ':' + id;
 function loadDraft(id) { try { return JSON.parse(localStorage.getItem(draftKey(id))) || {}; } catch (e) { return {}; } }
 function saveDraft(id, a) { try { localStorage.setItem(draftKey(id), JSON.stringify(a)); } catch (e) {} }
@@ -476,6 +575,7 @@ async function viewTake(id, preview) {
     });
     h += `</ol><div class="submitbar"><span id="progress"></span><span id="clock" class="clock" hidden></span>${preview ? '' : `<button class="btn primary" id="submitBtn">${t('submit')}</button>`}</div>`;
     app().innerHTML = h;
+    const trk = preview ? null : (curTrk = makeTracker(id, (toDate(attempt && attempt.startedAt) || new Date()).getTime()));
     const answered = () => qs.filter(q => { const a = answers[q.id]; return q.type === 'text' ? a && String(a).trim() : Array.isArray(a) && a.length; }).length;
     const upd = () => { $('#progress').textContent = t('of', { a: answered(), b: qs.length }); };
     upd();
@@ -489,13 +589,15 @@ async function viewTake(id, preview) {
     let sending = false;
     const send = async (auto) => {
       if (preview || sending) return;
-      if (!auto) { const left = qs.length - answered(); if (!confirm(left ? t('submitQ2', { n: left }) : t('submitQ'))) return; }
+      if (!auto) { const left = qs.length - answered(); trk && trk.pause(true); const ok = confirm(left ? t('submitQ2', { n: left }) : t('submitQ')); trk && trk.pause(false); if (!ok) return; }
       sending = true; $('#submitBtn').disabled = true; stopTimer();
+      if (trk) await trk.flush();
       const clean = {};
       for (const q of qs) { const a = answers[q.id]; if (q.type === 'text') { if (a && String(a).trim()) clean[q.id] = String(a).slice(0, MAX_TEXT); } else if (Array.isArray(a) && a.length) clean[q.id] = a; }
       try {
         await col('submissions').doc(sid(id, me.email)).set({ examId: id, email: me.email, name: me.name, answers: clean, submittedAt: firebase.firestore.FieldValue.serverTimestamp() });
         try { localStorage.removeItem(draftKey(id)); } catch (e) {}
+        trk && trk.forget();
         toast(t('submitted')); go('result-' + id);
       } catch (e) { sending = false; $('#submitBtn').disabled = false; toast(t('submitFail', { e: e.message || e.code })); }
     };
@@ -769,9 +871,71 @@ async function viewEdit(id) {
 }
 
 // ---------- admin: results ----------
+// activity summary for one person (admin only). Pasted share counts text questions only.
+const FLAG = { typed: ['ok', 'fTyped'], mixed: ['amber', 'fMixed'], pasted: ['bad', 'fPasted'], unknown: ['amber', 'fUnknown'] };
+const flagTag = f => FLAG[f] ? `<span class="tag ${FLAG[f][0]}">${t(FLAG[f][1])}</span>` : '';
+function actInfo(exam, act, sub, startMs, subMs) {
+  if (!act || !act.q) return null;
+  const per = {}; let typed = 0, pasted = 0, active = act.read || 0, nText = 0, nPasted = 0, nMixed = 0, nUnk = 0;
+  for (const q of exam.questions || []) {
+    const s = act.q[q.id], ans = sub && sub.answers ? sub.answers[q.id] : undefined, len = q.type === 'text' && ans ? String(ans).length : 0;
+    if (s) active += s.act || 0;
+    let flag = '', pct = null;
+    if (len) {
+      nText++;
+      const ty = s ? s.typed || 0 : 0, pa = s ? s.pasted || 0 : 0, ot = s ? s.other || 0 : 0;
+      pct = ty + pa ? Math.round(pa / (ty + pa) * 100) : 0;
+      if ((ty + pa < len * 0.5 && len >= 30) || ot > ty + pa) flag = 'unknown';
+      else flag = pct >= 60 ? 'pasted' : pct >= 20 ? 'mixed' : 'typed';
+      typed += ty; pasted += pa;
+      if (flag === 'pasted') nPasted++; else if (flag === 'mixed') nMixed++; else if (flag === 'unknown') nUnk++;
+    }
+    per[q.id] = { flag, pct, s, len };
+  }
+  return { per, active, read: act.read || 0, pct: typed + pasted ? Math.round(pasted / (typed + pasted) * 100) : null, nText, nPasted, nMixed, nUnk,
+    away: act.away || 0, awayMs: act.awayMs || 0, loads: act.loads || 1, lastAct: act.lastAct || 0,
+    idle: subMs && startMs && act.lastAct ? Math.max(0, subMs - startMs - act.lastAct) : null };
+}
+function actCell(ai) {
+  if (!ai) return '';
+  let tag = '';
+  if (ai.nPasted) tag = `<span class="tag bad">${t('actPastedQ', { n: ai.nPasted, m: ai.nText })}</span>`;
+  else if (ai.nMixed) tag = `<span class="tag amber">${t('actMixedQ', { n: ai.nMixed, m: ai.nText })}</span>`;
+  else if (ai.nUnk) tag = `<span class="tag amber">${t('fUnknown')}</span>`;
+  else if (ai.nText) tag = `<span class="tag ok">${t('fTyped')}</span>`;
+  const bits = [];
+  if (ai.pct != null) bits.push(t('actPasted', { n: ai.pct }));
+  if (ai.away) bits.push(t('actAway', { n: ai.away, t: fmtDur(ai.awayMs) }));
+  if (ai.idle != null && ai.idle >= 3 * 60000) bits.push(`<b>${t('actIdle', { t: fmtDur(ai.idle) })}</b>`);
+  return tag + (bits.length ? `<br><span class="muted small">${bits.join(' · ')}</span>` : '');
+}
+function actSumHtml(ai, startMs, subMs) {
+  const bits = [t('actTotal', { a: fmtDur(ai.active) })];
+  if (ai.lastAct) bits.push(t('actLast', { t: fmtDur(ai.lastAct) }));
+  if (subMs && startMs) bits.push(t('actSub', { t: fmtDur(subMs - startMs) }));
+  if (ai.idle != null) bits.push(`<b>${t('actIdle', { t: fmtDur(ai.idle) })}</b>`);
+  bits.push(t('actAway', { n: ai.away, t: fmtDur(ai.awayMs) }));
+  if (ai.loads > 1) bits.push(t('actLoads', { n: ai.loads }));
+  return `<div class="actsum"><p class="lbl">${t('actH')}</p><p>${bits.join(' · ')}</p><p class="muted small">${t('actNote')}</p></div>`;
+}
+function actLine(q, p) {
+  const s = p && p.s;
+  if (!s || !s.first) return `<p class="actl">${p && p.flag ? flagTag(p.flag) + ' ' : ''}<span class="muted">${t('actUntouched')}</span></p>`;
+  const bits = [t('actQ', { a: fmtDur(s.act || 0), f: fmtDur(s.first), l: fmtDur(s.last) })];
+  if (q.type === 'text') {
+    bits.push(t('actChars', { ty: s.typed || 0, pa: s.pasted || 0, n: s.pastes || 0 }));
+    if (s.other) bits.push(t('actOther', { n: s.other }));
+    if (s.log && s.log.length) bits.push(t('actPasteAt', { l: s.log.map(([sec, n]) => `${fmtDur(sec * 1000)} (${n})`).join(', ') }));
+  } else if (s.ch) bits.push(t('actCh', { n: s.ch }));
+  if (s.away) bits.push(t('actAway', { n: s.away, t: fmtDur(s.awayMs || 0) }));
+  return `<p class="actl">${p.flag ? flagTag(p.flag) + (p.pct != null ? ` <b>${t('actPasted', { n: p.pct })}</b>` : '') + ' · ' : ''}${bits.join(' · ')}</p>`;
+}
+
 async function viewResults(id) {
   loading();
   try {
+    const actP = col('activity').where('examId', '==', id).get().catch(() => null); // works once the `activity` rule is added
+    const AC = {};
     const [ed, kd, us, ss, as, gs] = await Promise.all([col('exams').doc(id).get(), col('examKeys').doc(id).get(), col('examUsers').get(),
       col('submissions').where('examId', '==', id).get(), col('attempts').where('examId', '==', id).get(), col('grades').where('examId', '==', id).get()]);
     if (!ed.exists) throw new Error('Not found');
@@ -779,9 +943,10 @@ async function viewResults(id) {
     const S = {}, A = {}, G = {}, P = {};
     ss.forEach(d => { S[d.data().email] = d.data(); }); as.forEach(d => { A[d.data().email] = d.data(); }); gs.forEach(d => { G[d.data().email] = d.data(); });
     us.forEach(d => { P[d.id] = d.data(); });
+    const acs = await actP; if (acs) acs.forEach(d => { AC[d.data().email] = d.data(); });
     // everyone this exam is given to, plus anyone who already started or submitted it
     const emails = [...new Set([...Object.keys(P).filter(e => (P[e].role !== 'admin' && canTake(exam, { email: e, position: P[e].position })) || S[e] || A[e]), ...(exam.assignees || []), ...Object.keys(S), ...Object.keys(A)])];
-    const rows = emails.map(e => { const s = S[e]; const sc = s ? scoreOf(exam, key, s, G[e]) : null; const st0 = A[e] && toDate(A[e].startedAt), sb0 = s && toDate(s.submittedAt); const dur = st0 && sb0 ? sb0 - st0 : null; return { e, name: (P[e] && P[e].name) || (s && s.name) || e, s, a: A[e], sc, dur }; })
+    const rows = emails.map(e => { const s = S[e]; const sc = s ? scoreOf(exam, key, s, G[e]) : null; const st0 = A[e] && toDate(A[e].startedAt), sb0 = s && toDate(s.submittedAt); const dur = st0 && sb0 ? sb0 - st0 : null; const ai = actInfo(exam, AC[e], s, st0 && st0.getTime(), sb0 && sb0.getTime()); return { e, name: (P[e] && P[e].name) || (s && s.name) || e, s, a: A[e], sc, dur, ai, st0, sb0 }; })
       .sort((x, y) => (y.s ? 1 : 0) - (x.s ? 1 : 0) || x.name.localeCompare(y.name));
     const subs = rows.filter(r => r.s), pend = subs.filter(r => r.sc.pending).length;
     const avg = subs.length ? Math.round(subs.reduce((a, r) => a + r.sc.pct, 0) / subs.length) : null;
@@ -791,10 +956,10 @@ async function viewResults(id) {
       <button class="btn ${exam.released ? '' : 'primary'}" id="relBtn">${exam.released ? t('releaseOff') : t('releaseOn')}</button></div></div>
       <p class="note ${exam.released ? 'okn' : ''}">${exam.released ? t('releasedNote') : t('hiddenNote')}</p>${exam.dueAt ? `<p class="note">${t('dueNote', { d: fmtDue(exam.dueAt) })}</p>` : ''}
       <div class="stats"><div><b>${subs.length}<small> / ${rows.length}</small></b><span>${t('subCount')}</span></div><div><b>${avg == null ? '–' : avg + '%'}</b><span>${t('avg')}</span></div><div><b>${pend}</b><span>${t('pendingCount')}</span></div></div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>${t('thPerson')}</th><th>${t('thState')}</th><th class="num">${t('thTime')}</th><th class="num">${t('thScore')}</th><th></th></tr></thead><tbody>`;
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>${t('thPerson')}</th><th>${t('thState')}</th><th class="num">${t('thTime')}</th><th>${t('thAct')}</th><th class="num">${t('thScore')}</th><th></th></tr></thead><tbody>`;
     for (const r of rows) {
       const st = r.s ? (r.sc.pending ? `<span class="tag amber">${t('toGrade', { n: r.sc.pending })}</span>` : `<span class="tag ${r.sc.pct >= (exam.passMark ?? 80) ? 'ok' : 'bad'}">${r.sc.pct >= (exam.passMark ?? 80) ? t('passed') : t('failed')}</span>`) : pastDue(exam) ? `<span class="tag bad">${t('missed')}</span>` : r.a ? `<span class="tag amber">${t('inProgress')}</span>` : `<span class="tag">${t('notStarted')}</span>`;
-      h += `<tr><td><b>${esc(r.name)}</b><br><span class="muted small">${esc(r.e)}${P[r.e] ? '' : ' · ' + t('notOnList')}</span></td><td>${st}</td><td class="num">${r.dur != null ? `${fmtDur(r.dur)}${+exam.timeLimit ? `<br><span class="muted small">${r.dur >= exam.timeLimit * 60000 - 5000 ? t('ranOut') : t('timeOf', { n: exam.timeLimit })}</span>` : ''}` : ''}</td><td class="num">${r.s ? `${r.sc.got} / ${r.sc.max}<br><span class="muted small">${r.sc.pct}%</span>` : ''}</td>
+      h += `<tr><td><b>${esc(r.name)}</b><br><span class="muted small">${esc(r.e)}${P[r.e] ? '' : ' · ' + t('notOnList')}</span></td><td>${st}</td><td class="num">${r.dur != null ? `${fmtDur(r.dur)}${+exam.timeLimit ? `<br><span class="muted small">${r.dur >= exam.timeLimit * 60000 - 5000 ? t('ranOut') : t('timeOf', { n: exam.timeLimit })}</span>` : ''}` : ''}</td><td class="actc">${r.ai ? actCell(r.ai) : r.s ? `<span class="muted small">${t('actNone')}</span>` : ''}</td><td class="num">${r.s ? `${r.sc.got} / ${r.sc.max}<br><span class="muted small">${r.sc.pct}%</span>` : ''}</td>
         <td class="acts">${r.s ? `<button class="btn sm" data-rev="${esc(r.e)}">${t('review')}</button>` : ''}${r.s || r.a ? `<button class="btn sm danger" data-reset="${esc(r.e)}">${t('reset')}</button>` : ''}</td></tr>`;
     }
     h += '</tbody></table></div>';
@@ -813,9 +978,13 @@ async function viewResults(id) {
     $('#relBtn').onclick = async () => { if (!exam.released && pend && !confirm(t('relPend', { n: pend }))) return; try { await col('exams').doc(id).update({ released: !exam.released }); viewResults(id); } catch (e) { toast(t('saveFail', { e: e.message })); } };
     $('#csvBtn').onclick = () => {
       const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-      const head = ['Name', 'Email', 'State', 'Points', 'Max', 'Percent', 'Pending', 'Submitted', 'Time taken', ...exam.questions.map((x, i) => 'Q' + (i + 1))];
+      const head = ['Name', 'Email', 'State', 'Points', 'Max', 'Percent', 'Pending', 'Submitted', 'Time taken', ...exam.questions.map((x, i) => 'Q' + (i + 1)),
+        'Active time', 'Pasted %', 'Times left page', 'Time away', 'Idle before submit', ...exam.questions.map((x, i) => 'Q' + (i + 1) + ' activity')];
+      const fl = { typed: 'written', mixed: 'partly pasted', pasted: 'pasted', unknown: 'source unclear' };
+      const actCols = r => { const ai = r.ai; if (!ai) return ['', '', '', '', '', ...exam.questions.map(() => '')];
+        return [fmtDur(ai.active), ai.pct ?? '', ai.away, fmtDur(ai.awayMs), ai.idle != null ? fmtDur(ai.idle) : '', ...exam.questions.map(x => { const p = ai.per[x.id]; if (!p || !p.s || !p.s.first) return 'not touched'; return (p.flag ? fl[p.flag] + (p.pct != null ? ' ' + p.pct + '%' : '') + ', ' : '') + 'active ' + fmtDur(p.s.act || 0); })]; };
       const lines = [head.map(q).join(',')];
-      for (const r of rows) lines.push([r.name, r.e, r.s ? (r.sc.pending ? 'to grade' : r.sc.pct >= (exam.passMark ?? 80) ? 'passed' : 'not passed') : r.a ? 'in progress' : 'not started', r.s ? r.sc.got : '', r.s ? r.sc.max : '', r.s ? r.sc.pct : '', r.s ? r.sc.pending : '', r.s ? fmtDate(r.s.submittedAt) : '', r.dur != null ? fmtDur(r.dur) : '', ...exam.questions.map(x => r.s ? (r.sc.per[x.id].state === 'pending' ? '?' : r.sc.per[x.id].got) : '')].map(q).join(','));
+      for (const r of rows) lines.push([r.name, r.e, r.s ? (r.sc.pending ? 'to grade' : r.sc.pct >= (exam.passMark ?? 80) ? 'passed' : 'not passed') : r.a ? 'in progress' : 'not started', r.s ? r.sc.got : '', r.s ? r.sc.max : '', r.s ? r.sc.pct : '', r.s ? r.sc.pending : '', r.s ? fmtDate(r.s.submittedAt) : '', r.dur != null ? fmtDur(r.dur) : '', ...exam.questions.map(x => r.s ? (r.sc.per[x.id].state === 'pending' ? '?' : r.sc.per[x.id].got) : ''), ...actCols(r)].map(q).join(','));
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' })); a.download = (exam.title || 'exam').replace(/[^\w\-]+/g, '_') + '_results.csv'; a.click();
     };
     app().onclick = async e => {
@@ -823,12 +992,13 @@ async function viewResults(id) {
       if (rs) {
         const em = rs.dataset.reset, r = rows.find(x => x.e === em);
         if (!confirm(t('resetQ', { name: r.name }))) return;
-        try { const b = db.batch(); for (const c of ['submissions', 'attempts', 'grades']) b.delete(col(c).doc(sid(id, em))); await b.commit(); toast(t('resetDone')); viewResults(id); } catch (err) { toast(t('saveFail', { e: err.message })); }
+        try { const b = db.batch(); for (const c of ['submissions', 'attempts', 'grades']) b.delete(col(c).doc(sid(id, em))); await b.commit(); await col('activity').doc(sid(id, em)).delete().catch(() => {}); toast(t('resetDone')); viewResults(id); } catch (err) { toast(t('saveFail', { e: err.message })); }
       }
       if (rv) {
         const em = rv.dataset.rev, r = rows.find(x => x.e === em), g = G[em] || { text: {} };
-        modal(`<div class="mhead"><h2>${esc(r.name)}</h2>${stampHtml(exam, r.sc)}</div>${reviewHtml(exam, key, r.s, g, r.sc, true)}
+        modal(`<div class="mhead"><h2>${esc(r.name)}</h2>${stampHtml(exam, r.sc)}</div>${r.ai ? actSumHtml(r.ai, r.st0 && r.st0.getTime(), r.sb0 && r.sb0.getTime()) : `<p class="muted small">${t('actNone')}</p>`}${reviewHtml(exam, key, r.s, g, r.sc, true)}
           <label class="full">${t('overall')}<textarea id="gOverall" rows="2">${esc(g.comment || '')}</textarea></label><div class="acts end sticky"><button class="btn" data-close>${t('close')}</button><button class="btn primary" id="gSave">${t('saveGrade')}</button></div>`, true);
+        if (r.ai) document.querySelectorAll('#modal .qlist.review > li').forEach((li, i) => { const q = exam.questions[i], hd = q && (li.querySelector('.qtext') || li.querySelector('.qhead')); if (hd) hd.insertAdjacentHTML('afterend', actLine(q, r.ai.per[q.id])); });
         $('#gSave').onclick = async () => {
           const text = {};
           document.querySelectorAll('#modal [data-gp]').forEach(i => { const qid = i.dataset.gp, c = document.querySelector(`#modal [data-gc="${qid}"]`); text[qid] = { pts: i.value === '' ? null : +i.value, comment: c ? c.value.trim() : '' }; });
