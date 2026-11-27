@@ -208,7 +208,7 @@ en: {
   errNoQ: 'Add at least one question.', errPrompt: 'Question {n} has no text.', errOpts: 'Question {n} needs at least 2 options.', errCorrect: 'Question {n} has no correct answer marked.', errSingle: 'Question {n} allows one answer but has several marked correct.',
   hasSubs: '{n} people already submitted. Changing options or answers changes their scores.', previewNote: 'Preview – answers are not saved.',
   // results
-  people: 'People', thPerson: 'Person', thState: 'State', thScore: 'Score', thTime: 'Time', timeOf: 'of {n} min', ranOut: 'Time ran out', warnH: '{n} minutes left', warnP: 'You have {n} minutes left. Review your answers and submit them. When the time runs out, they are submitted automatically.', warnKeep: 'Keep working', warnSubmit: 'Submit now', timeUpPrev: 'Time is up (preview, nothing is submitted).', notStarted: 'Not started', toGrade: '{n} to grade', graded: 'Graded',
+  people: 'People', thPerson: 'Person', thState: 'State', thScore: 'Score', thTime: 'Time', dueLbl: 'Submit by (optional)', dueOn: 'Due {d}', duePassed: 'The deadline for this test has passed.', dueNote: 'Deadline: {d}. Tests not submitted by then count as missed, and tests in progress are submitted automatically.', timeOf: 'of {n} min', ranOut: 'Time ran out', warnH: '{n} minutes left', warnP: 'You have {n} minutes left. Review your answers and submit them. When the time runs out, they are submitted automatically.', warnKeep: 'Keep working', warnSubmit: 'Submit now', timeUpPrev: 'Time is up (preview, nothing is submitted).', notStarted: 'Not started', toGrade: '{n} to grade', graded: 'Graded',
   relPend: '{n} people still have text answers to grade. Release the results anyway?', releaseOn: 'Release results', releaseOff: 'Hide results', releasedNote: 'Agents can see their results and the correct answers.', hiddenNote: 'Results are hidden from agents.',
   openExam: 'Open exam', closeExam: 'Close exam', reopen: 'Reopen', avg: 'Average', subCount: 'Submitted', pendingCount: 'Waiting to be graded', perQ: 'Questions', qCorrect: '{n}% correct',
   review: 'Review', saveGrade: 'Save grade', gradeSaved: 'Grade saved.', comment: 'Note for the agent (optional)', overall: 'Overall note (optional)', reset: 'Allow retake', resetQ: 'Delete {name}’s answers so they can take the exam again?', resetDone: 'They can take it again.',
@@ -249,7 +249,7 @@ bg: {
   importH: 'Постави въпросите като JSON', importDo: 'Добави тези въпроси', importBad: 'Това не е валиден JSON с въпроси: {e}', importOk: 'Добавени {n} въпроса.', cancel: 'Отказ', close: 'Затвори',
   errNoQ: 'Добави поне един въпрос.', errPrompt: 'Въпрос {n} няма текст.', errOpts: 'Въпрос {n} трябва да има поне 2 отговора.', errCorrect: 'Въпрос {n} няма маркиран верен отговор.', errSingle: 'Въпрос {n} е с един отговор, но има няколко маркирани като верни.',
   hasSubs: '{n} души вече са предали. Промяна на отговорите или верните отговори променя техните точки.', previewNote: 'Преглед – отговорите не се записват.',
-  people: 'Хора', thPerson: 'Човек', thState: 'Състояние', thScore: 'Резултат', thTime: 'Време', timeOf: 'от {n} мин', ranOut: 'Изтекло време', warnH: 'Остават {n} минути', warnP: 'Остават ти {n} минути. Прегледай отговорите си и ги предай. Когато времето изтече, те се предават автоматично.', warnKeep: 'Продължи', warnSubmit: 'Предай сега', timeUpPrev: 'Времето изтече (преглед, нищо не се предава).', notStarted: 'Не е започнал', toGrade: '{n} за оценяване', graded: 'Оценен',
+  people: 'Хора', thPerson: 'Човек', thState: 'Състояние', thScore: 'Резултат', thTime: 'Време', dueLbl: 'Краен срок (по избор)', dueOn: 'Срок: {d}', duePassed: 'Крайният срок за този тест изтече.', dueNote: 'Краен срок: {d}. Непредадените дотогава тестове се водят пропуснати, а започнатите се предават автоматично.', timeOf: 'от {n} мин', ranOut: 'Изтекло време', warnH: 'Остават {n} минути', warnP: 'Остават ти {n} минути. Прегледай отговорите си и ги предай. Когато времето изтече, те се предават автоматично.', warnKeep: 'Продължи', warnSubmit: 'Предай сега', timeUpPrev: 'Времето изтече (преглед, нищо не се предава).', notStarted: 'Не е започнал', toGrade: '{n} за оценяване', graded: 'Оценен',
   relPend: '{n} души още имат неоценени текстови отговори. Да публикувам ли резултатите все пак?', releaseOn: 'Публикувай резултатите', releaseOff: 'Скрий резултатите', releasedNote: 'Агентите виждат резултатите си и верните отговори.', hiddenNote: 'Резултатите са скрити от агентите.',
   openExam: 'Отвори изпита', closeExam: 'Затвори изпита', reopen: 'Отвори отново', avg: 'Среден резултат', subCount: 'Предали', pendingCount: 'Чакат оценяване', perQ: 'Въпроси', qCorrect: '{n}% верни',
   review: 'Прегледай', saveGrade: 'Запази оценката', gradeSaved: 'Оценката е запазена.', comment: 'Бележка за агента (по желание)', overall: 'Обща бележка (по желание)', reset: 'Позволи повторно', resetQ: 'Да изтрия ли отговорите на {name}, за да реши изпита отново?', resetDone: 'Може да го реши отново.',
@@ -289,7 +289,7 @@ el: {
   importH: 'Επικολλήστε ερωτήσεις ως JSON', importDo: 'Προσθήκη ερωτήσεων', importBad: 'Δεν είναι έγκυρο JSON ερωτήσεων: {e}', importOk: 'Προστέθηκαν {n} ερωτήσεις.', cancel: 'Άκυρο', close: 'Κλείσιμο',
   errNoQ: 'Προσθέστε τουλάχιστον μία ερώτηση.', errPrompt: 'Η ερώτηση {n} δεν έχει κείμενο.', errOpts: 'Η ερώτηση {n} χρειάζεται τουλάχιστον 2 επιλογές.', errCorrect: 'Η ερώτηση {n} δεν έχει σωστή απάντηση.', errSingle: 'Η ερώτηση {n} δέχεται μία απάντηση αλλά έχει πολλές σωστές.',
   hasSubs: '{n} άτομα έχουν ήδη υποβάλει. Αλλαγές στις επιλογές ή στις σωστές απαντήσεις αλλάζουν τη βαθμολογία τους.', previewNote: 'Προεπισκόπηση – οι απαντήσεις δεν αποθηκεύονται.',
-  people: 'Άτομα', thPerson: 'Άτομο', thState: 'Κατάσταση', thScore: 'Βαθμολογία', thTime: 'Χρόνος', timeOf: 'από {n} λεπτά', ranOut: 'Έληξε ο χρόνος', warnH: 'Απομένουν {n} λεπτά', warnP: 'Σας απομένουν {n} λεπτά. Ελέγξτε τις απαντήσεις σας και υποβάλετέ τες. Όταν λήξει ο χρόνος, υποβάλλονται αυτόματα.', warnKeep: 'Συνέχεια', warnSubmit: 'Υποβολή τώρα', timeUpPrev: 'Ο χρόνος τελείωσε (προεπισκόπηση, δεν υποβάλλεται τίποτα).', notStarted: 'Δεν ξεκίνησε', toGrade: '{n} για βαθμολόγηση', graded: 'Βαθμολογήθηκε',
+  people: 'Άτομα', thPerson: 'Άτομο', thState: 'Κατάσταση', thScore: 'Βαθμολογία', thTime: 'Χρόνος', dueLbl: 'Προθεσμία υποβολής (προαιρετικά)', dueOn: 'Προθεσμία: {d}', duePassed: 'Η προθεσμία για αυτό το τεστ έχει λήξει.', dueNote: 'Προθεσμία: {d}. Όσα τεστ δεν έχουν υποβληθεί έως τότε μετρούν ως χαμένα, και όσα είναι σε εξέλιξη υποβάλλονται αυτόματα.', timeOf: 'από {n} λεπτά', ranOut: 'Έληξε ο χρόνος', warnH: 'Απομένουν {n} λεπτά', warnP: 'Σας απομένουν {n} λεπτά. Ελέγξτε τις απαντήσεις σας και υποβάλετέ τες. Όταν λήξει ο χρόνος, υποβάλλονται αυτόματα.', warnKeep: 'Συνέχεια', warnSubmit: 'Υποβολή τώρα', timeUpPrev: 'Ο χρόνος τελείωσε (προεπισκόπηση, δεν υποβάλλεται τίποτα).', notStarted: 'Δεν ξεκίνησε', toGrade: '{n} για βαθμολόγηση', graded: 'Βαθμολογήθηκε',
   relPend: '{n} άτομα έχουν ακόμα αβαθμολόγητες απαντήσεις κειμένου. Δημοσίευση αποτελεσμάτων παρ’ όλα αυτά;', releaseOn: 'Δημοσίευση αποτελεσμάτων', releaseOff: 'Απόκρυψη αποτελεσμάτων', releasedNote: 'Οι υπάλληλοι βλέπουν τα αποτελέσματά τους και τις σωστές απαντήσεις.', hiddenNote: 'Τα αποτελέσματα είναι κρυφά για τους υπαλλήλους.',
   openExam: 'Άνοιγμα εξέτασης', closeExam: 'Κλείσιμο εξέτασης', reopen: 'Επανάνοιγμα', avg: 'Μέσος όρος', subCount: 'Υποβολές', pendingCount: 'Αναμένουν βαθμολόγηση', perQ: 'Ερωτήσεις', qCorrect: '{n}% σωστές',
   review: 'Έλεγχος', saveGrade: 'Αποθήκευση βαθμού', gradeSaved: 'Ο βαθμός αποθηκεύτηκε.', comment: 'Σημείωση για τον υπάλληλο (προαιρετικά)', overall: 'Γενική σημείωση (προαιρετικά)', reset: 'Επανάληψη', resetQ: 'Διαγραφή των απαντήσεων του/της {name} ώστε να ξαναδώσει την εξέταση;', resetDone: 'Μπορεί να την ξαναδώσει.',
@@ -314,6 +314,9 @@ const nl = s => esc(s).replace(/\n/g, '<br>');
 const uid = () => Math.random().toString(36).slice(2, 10);
 const sid = (examId, email) => examId + '__' + email;
 const fmtDur = ms => { const t0 = Math.max(0, Math.round(ms / 1000)), h = Math.floor(t0 / 3600), m = Math.floor(t0 % 3600 / 60), sec = t0 % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); };
+const fmtDue = v => { const d = toDate(v); return d ? d.toLocaleString(LANG === 'el' ? 'el-GR' : LANG === 'bg' ? 'bg-BG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; };
+const pastDue = x => !!x.dueAt && Date.now() >= +x.dueAt;
+const toLocalInput = ms => { if (!ms) return ''; const d = new Date(+ms), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
 const toDate = v => v && v.toDate ? v.toDate() : v ? new Date(v) : null;
 const fmtDate = v => { const d = toDate(v); return d ? d.toLocaleDateString(LANG === 'el' ? 'el-GR' : LANG === 'bg' ? 'bg-BG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
 const round = n => Math.round(n * 100) / 100;
@@ -407,10 +410,10 @@ async function viewHome() {
   loading();
   try {
     const { list, S, A } = await listMyExams();
-    const openNot = list.filter(x => x.status === 'open' && !S[x.id]);
+    const openNot = list.filter(x => x.status === 'open' && !S[x.id] && !pastDue(x));
     const done = list.filter(x => S[x.id]);
-    const missed = list.filter(x => x.status === 'closed' && !S[x.id]);
-    const meta = x => `<span>${t('questions', { n: (x.questions || []).length })}</span><span>${+x.timeLimit ? t('minutes', { n: x.timeLimit }) : t('noLimit')}</span><span>${t('pass', { n: x.passMark ?? 80 })}</span>`;
+    const missed = list.filter(x => (x.status === 'closed' || (x.status === 'open' && pastDue(x))) && !S[x.id]);
+    const meta = x => `<span>${t('questions', { n: (x.questions || []).length })}</span><span>${+x.timeLimit ? t('minutes', { n: x.timeLimit }) : t('noLimit')}</span><span>${t('pass', { n: x.passMark ?? 80 })}</span>${x.dueAt ? `<span>${t('dueOn', { d: fmtDue(x.dueAt) })}</span>` : ''}`;
     let h = '';
     if (openNot.length) {
       const x = openNot[0];
@@ -453,12 +456,13 @@ async function viewTake(id, preview) {
       if (exam.status !== 'open') { app().innerHTML = `<section class="empty"><h1>${esc(exam.title)}</h1><p>${t('closedNow')}</p><a class="btn" href="#home">${t('back')}</a></section>`; return; }
       const ref = col('attempts').doc(sid(id, me.email));
       let ad = await ref.get();
+      if (!ad.exists && pastDue(exam)) { app().innerHTML = `<section class="empty"><h1>${esc(exam.title)}</h1><p>${t('duePassed')}</p><a class="btn" href="#home">${t('back')}</a></section>`; return; }
       if (!ad.exists) { await ref.set({ examId: id, email: me.email, name: me.name, startedAt: firebase.firestore.FieldValue.serverTimestamp() }); ad = await ref.get(); }
       attempt = ad.data({ serverTimestamps: 'estimate' });
     }
     const answers = preview ? {} : loadDraft(id);
     const qs = exam.questions || [];
-    let h = `<div class="takehead"><a class="back" href="${preview ? '#edit-' + id : '#home'}">← ${t('back')}</a><h1>${esc(exam.title || t('untitled'))}</h1>${exam.desc ? `<p class="lede">${nl(exam.desc)}</p>` : ''}${preview ? `<p class="note">${t('previewNote')}</p>` : ''}</div><ol class="qlist">`;
+    let h = `<div class="takehead"><a class="back" href="${preview ? '#edit-' + id : '#home'}">← ${t('back')}</a><h1>${esc(exam.title || t('untitled'))}</h1>${exam.desc ? `<p class="lede">${nl(exam.desc)}</p>` : ''}${exam.dueAt ? `<p class="meta"><span>${t('dueOn', { d: fmtDue(exam.dueAt) })}</span></p>` : ''}${preview ? `<p class="note">${t('previewNote')}</p>` : ''}</div><ol class="qlist">`;
     qs.forEach((q, i) => {
       const a = answers[q.id];
       h += `<li class="q" data-q="${q.id}"><div class="qhead"><span class="qn">${i + 1}</span><span class="qpts">${pts(q.points || 1)}</span></div><p class="qtext">${nl(q.text)}</p><p class="qhint">${t(q.type)}</p>`;
@@ -496,13 +500,16 @@ async function viewTake(id, preview) {
       } catch (e) { sending = false; $('#submitBtn').disabled = false; toast(t('submitFail', { e: e.message || e.code })); }
     };
     if (!preview) $('#submitBtn').addEventListener('click', () => send(false));
-    const lim = +exam.timeLimit;
-    if (lim) {
+    const lim = +exam.timeLimit, due = +exam.dueAt || 0;
+    if (lim || due) {
       // preview runs a local clock so the timer can be tested; real attempts count from the stored start time
+      // the clock stops at whichever comes first: the time limit or the test's deadline
       const startD = preview ? new Date() : toDate(attempt && attempt.startedAt) || new Date();
-      const start = startD.getTime(), end = start + lim * 60000, WARN = 5 * 60000, clock = $('#clock'); clock.hidden = false;
+      const start = startD.getTime(), end = Math.min(lim ? start + lim * 60000 : Infinity, due || Infinity), WARN = 5 * 60000, clock = $('#clock');
+      const SHOW = lim ? Infinity : 60 * 60000; // with only a deadline, show the clock in the last hour
+      clock.hidden = end - Date.now() > SHOW;
       const warnKey = 'exam:warned:' + me.email + ':' + id;
-      let warned = lim * 60000 <= WARN;
+      let warned = end - start <= WARN;
       try { if (!preview && localStorage.getItem(warnKey) === String(start)) warned = true; } catch (e) {}
       const warn = ms => {
         warned = true;
@@ -514,12 +521,12 @@ async function viewTake(id, preview) {
       const tick = () => {
         const ms = end - Date.now();
         if (ms <= 0) {
-          stopTimer(); clock.textContent = t('timeLeft', { t: '0:00' }); clock.classList.add('low');
+          stopTimer(); clock.hidden = false; clock.textContent = t('timeLeft', { t: '0:00' }); clock.classList.add('low');
           if ($('#warnSubmit')) closeModal();
           if (preview) toast(t('timeUpPrev')); else { toast(t('timeUp')); send(true); }
           return;
         }
-        clock.textContent = t('timeLeft', { t: fmtDur(ms) }); clock.classList.toggle('low', ms <= WARN);
+        clock.hidden = ms > SHOW; clock.textContent = t('timeLeft', { t: fmtDur(ms) }); clock.classList.toggle('low', ms <= WARN);
         if (!warned && ms <= WARN) warn(ms);
       };
       tick(); timer = setInterval(tick, 1000);
@@ -635,7 +642,7 @@ async function viewEdit(id) {
     agents.sort((a, b) => (a.name || a.email).localeCompare(b.name || b.email));
     // working copy: questions with their key merged in
     const W = {
-      title: exam.title || '', desc: exam.desc || '', status: exam.status || 'draft', timeLimit: +exam.timeLimit || 0, passMark: exam.passMark ?? 80, partial: !!exam.partial,
+      title: exam.title || '', desc: exam.desc || '', status: exam.status || 'draft', timeLimit: +exam.timeLimit || 0, dueAt: toLocalInput(exam.dueAt), passMark: exam.passMark ?? 80, partial: !!exam.partial,
       positions: [...(exam.positions || [])], assignees: [...(exam.assignees || [])],
       qs: (exam.questions || []).map(q => ({ ...q, options: [...(q.options || [])], correct: [...((key.q[q.id] || {}).correct || [])], model: (key.q[q.id] || {}).model || '', explain: (key.q[q.id] || {}).explain || '' }))
     };
@@ -651,6 +658,7 @@ async function viewEdit(id) {
         <label>${t('status')}<select data-w="status">${['draft', 'open', 'closed'].map(s => `<option value="${s}" ${W.status === s ? 'selected' : ''}>${t('st_' + s)}</option>`).join('')}</select></label>
         <label>${t('timeLimit')}<input type="number" min="0" max="600" data-w="timeLimit" value="${W.timeLimit}"></label>
         <label>${t('passMark')}<input type="number" min="0" max="100" data-w="passMark" value="${W.passMark}"></label>
+        <label>${t('dueLbl')}<input type="datetime-local" data-w="dueAt" value="${esc(W.dueAt)}"></label>
         <label class="check"><input type="checkbox" data-w="partial" ${W.partial ? 'checked' : ''}>${t('partial')}</label></section>
         <section class="card form who"><h2>${t('whoTakes')}</h2>
         <fieldset class="full"><legend>${t('byPos')}</legend>${POSITIONS.map(p => `<label class="check"><input type="checkbox" data-pos="${p}" ${W.positions.includes(p) ? 'checked' : ''}>${esc(posName(p))}</label>`).join('')}</fieldset>
@@ -723,7 +731,7 @@ async function viewEdit(id) {
       }
       const b = db.batch();
       const positions = POSITIONS.filter(p => W.positions.includes(p)), assignees = [...new Set(W.assignees)];
-      b.update(col('exams').doc(id), { title: W.title.trim(), desc: W.desc.trim(), status: W.status, timeLimit: Math.max(0, Math.round(+W.timeLimit || 0)), passMark: Math.max(0, Math.min(100, +W.passMark || 0)), partial: W.partial, questions: qsOut,
+      b.update(col('exams').doc(id), { title: W.title.trim(), desc: W.desc.trim(), status: W.status, timeLimit: Math.max(0, Math.round(+W.timeLimit || 0)), dueAt: W.dueAt ? new Date(W.dueAt).getTime() || null : null, passMark: Math.max(0, Math.min(100, +W.passMark || 0)), partial: W.partial, questions: qsOut,
         positions, assignees, visibleTo: audienceOf({ status: W.status, positions, assignees }), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
       b.set(col('examKeys').doc(id), { q: keyOut });
       try { await b.commit(); dirty = false; toast(t('saved')); W.qs.forEach((q, i) => { q.options = qsOut[i].options; q.correct = keyOut[q.id].correct; }); draw(); } catch (e) { toast(t('saveFail', { e: e.message || e.code })); }
@@ -781,11 +789,11 @@ async function viewResults(id) {
       <div class="acts"><a class="btn" href="#edit-${id}">${t('edit')}</a><button class="btn" id="csvBtn">${t('exportCsv')}</button>
       ${exam.status === 'open' ? `<button class="btn" data-st="closed">${t('closeExam')}</button>` : `<button class="btn" data-st="open">${exam.status === 'closed' ? t('reopen') : t('openExam')}</button>`}
       <button class="btn ${exam.released ? '' : 'primary'}" id="relBtn">${exam.released ? t('releaseOff') : t('releaseOn')}</button></div></div>
-      <p class="note ${exam.released ? 'okn' : ''}">${exam.released ? t('releasedNote') : t('hiddenNote')}</p>
+      <p class="note ${exam.released ? 'okn' : ''}">${exam.released ? t('releasedNote') : t('hiddenNote')}</p>${exam.dueAt ? `<p class="note">${t('dueNote', { d: fmtDue(exam.dueAt) })}</p>` : ''}
       <div class="stats"><div><b>${subs.length}<small> / ${rows.length}</small></b><span>${t('subCount')}</span></div><div><b>${avg == null ? '–' : avg + '%'}</b><span>${t('avg')}</span></div><div><b>${pend}</b><span>${t('pendingCount')}</span></div></div>
       <div class="tblwrap"><table class="tbl"><thead><tr><th>${t('thPerson')}</th><th>${t('thState')}</th><th class="num">${t('thTime')}</th><th class="num">${t('thScore')}</th><th></th></tr></thead><tbody>`;
     for (const r of rows) {
-      const st = r.s ? (r.sc.pending ? `<span class="tag amber">${t('toGrade', { n: r.sc.pending })}</span>` : `<span class="tag ${r.sc.pct >= (exam.passMark ?? 80) ? 'ok' : 'bad'}">${r.sc.pct >= (exam.passMark ?? 80) ? t('passed') : t('failed')}</span>`) : r.a ? `<span class="tag amber">${t('inProgress')}</span>` : `<span class="tag">${t('notStarted')}</span>`;
+      const st = r.s ? (r.sc.pending ? `<span class="tag amber">${t('toGrade', { n: r.sc.pending })}</span>` : `<span class="tag ${r.sc.pct >= (exam.passMark ?? 80) ? 'ok' : 'bad'}">${r.sc.pct >= (exam.passMark ?? 80) ? t('passed') : t('failed')}</span>`) : pastDue(exam) ? `<span class="tag bad">${t('missed')}</span>` : r.a ? `<span class="tag amber">${t('inProgress')}</span>` : `<span class="tag">${t('notStarted')}</span>`;
       h += `<tr><td><b>${esc(r.name)}</b><br><span class="muted small">${esc(r.e)}${P[r.e] ? '' : ' · ' + t('notOnList')}</span></td><td>${st}</td><td class="num">${r.dur != null ? `${fmtDur(r.dur)}${+exam.timeLimit ? `<br><span class="muted small">${r.dur >= exam.timeLimit * 60000 - 5000 ? t('ranOut') : t('timeOf', { n: exam.timeLimit })}</span>` : ''}` : ''}</td><td class="num">${r.s ? `${r.sc.got} / ${r.sc.max}<br><span class="muted small">${r.sc.pct}%</span>` : ''}</td>
         <td class="acts">${r.s ? `<button class="btn sm" data-rev="${esc(r.e)}">${t('review')}</button>` : ''}${r.s || r.a ? `<button class="btn sm danger" data-reset="${esc(r.e)}">${t('reset')}</button>` : ''}</td></tr>`;
     }
