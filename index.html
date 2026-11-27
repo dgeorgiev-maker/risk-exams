@@ -477,10 +477,10 @@ function makeTracker(examId, startMs) {
   document.querySelectorAll('#app textarea[data-text]').forEach(x => { lens[x.dataset.text] = x.value.length; });
   const mark = () => { dirtyL = dirtyR = true; };
   const persist = () => { try { localStorage.setItem(key, JSON.stringify(D)); } catch (e) {} dirtyL = false; };
-  const push = final => { dirtyR = false; return ref.set({ examId, email: me.email, name: me.name, startMs, q: D.q, away: D.away, awayMs: D.awayMs, read: D.read, loads: D.loads, lastAct: D.lastAct, final: !!final, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => { dirtyR = true; }); };
+  const push = final => { dirtyR = false; try { return ref.set({ examId, email: me.email, name: me.name, startMs, q: D.q, away: D.away, awayMs: D.awayMs, read: D.read, loads: D.loads, lastAct: D.lastAct, final: !!final, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => { dirtyR = true; }); } catch (e) { dirtyR = true; return Promise.resolve(); } };
   const qOf = el => { const li = el && el.closest && el.closest('#app .q[data-q]'); return li ? li.dataset.q : null; };
   const touch = qid => { lastAct = Date.now(); if (!qid) return; cur = qid; const s = Q(qid); if (!s.first) s.first = rel(); s.last = rel(); D.lastAct = s.last; mark(); };
-  const addPaste = (qid, len) => { const s = Q(qid); s.pasted += len; s.pastes++; if (s.log.length < 30) s.log.push([Math.round(rel() / 1000), len]); touch(qid); persist(); };
+  const addPaste = (qid, len) => { const s = Q(qid); s.pasted += len; s.pastes++; if (s.log.length < 30) s.log.push({ t: Math.round(rel() / 1000), n: len }); touch(qid); persist(); };
   const goAway = () => { if (!paused && !awayAt) awayAt = Date.now(); };
   const comeBack = () => {
     if (!awayAt) return; const ms = Date.now() - awayAt; awayAt = 0; lastAct = Date.now();
@@ -591,7 +591,7 @@ async function viewTake(id, preview) {
       if (preview || sending) return;
       if (!auto) { const left = qs.length - answered(); trk && trk.pause(true); const ok = confirm(left ? t('submitQ2', { n: left }) : t('submitQ')); trk && trk.pause(false); if (!ok) return; }
       sending = true; $('#submitBtn').disabled = true; stopTimer();
-      if (trk) await trk.flush();
+      if (trk) { try { await trk.flush(); } catch (e) {} }
       const clean = {};
       for (const q of qs) { const a = answers[q.id]; if (q.type === 'text') { if (a && String(a).trim()) clean[q.id] = String(a).slice(0, MAX_TEXT); } else if (Array.isArray(a) && a.length) clean[q.id] = a; }
       try {
@@ -925,7 +925,7 @@ function actLine(q, p) {
   if (q.type === 'text') {
     bits.push(t('actChars', { ty: s.typed || 0, pa: s.pasted || 0, n: s.pastes || 0 }));
     if (s.other) bits.push(t('actOther', { n: s.other }));
-    if (s.log && s.log.length) bits.push(t('actPasteAt', { l: s.log.map(([sec, n]) => `${fmtDur(sec * 1000)} (${n})`).join(', ') }));
+    if (s.log && s.log.length) bits.push(t('actPasteAt', { l: s.log.map(x => Array.isArray(x) ? x : [x.t, x.n]).map(([sec, n]) => `${fmtDur(sec * 1000)} (${n})`).join(', ') }));
   } else if (s.ch) bits.push(t('actCh', { n: s.ch }));
   if (s.away) bits.push(t('actAway', { n: s.away, t: fmtDur(s.awayMs || 0) }));
   return `<p class="actl">${p.flag ? flagTag(p.flag) + (p.pct != null ? ` <b>${t('actPasted', { n: p.pct })}</b>` : '') + ' · ' : ''}${bits.join(' · ')}</p>`;
